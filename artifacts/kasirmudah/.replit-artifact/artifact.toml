@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "KasirMudah"
+version = "1.0.0"
+id = "artifacts/kasirmudah"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24251
+
+[services.development]
+run = "pnpm --filter @workspace/kasirmudah run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kasirmudah", "run", "build" ]
+publicDir = "artifacts/kasirmudah/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24251"
+BASE_PATH = "/"

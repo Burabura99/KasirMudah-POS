@@ -1,0 +1,95 @@
+Project: KasirMudah (Simple POS Web App)
+
+Build a full-stack web application called KasirMudah, which is a simple Point of Sale (POS) system designed for small businesses (UMKM).
+
+🎯 Goal of the App
+
+The app should allow users to:
+
+Add products
+Sell products using a POS cart system
+Track transactions
+View sales history
+Manage basic stock
+
+Main focus:
+
+Fast, simple, and easy to use without any tutorial
+
+🧱 Required Tech Stack
+Frontend:
+React (or Next.js if easier)
+TailwindCSS for styling
+Backend:
+Node.js + Express
+Database:
+SQLite (or Prisma if preferred for simplicity)
+📦 Core Features
+1. POS System (MAIN FEATURE)
+Product list on the left side
+Cart on the right side
+Click product → adds to cart
+Update quantity (+ / - buttons)
+Auto-calculate total price
+Large “Checkout” button
+After checkout → transaction is saved to database
+2. Product Management
+Add new product:
+name
+price
+stock
+Edit product
+Delete product
+Simple product list UI
+3. Transaction History
+List all transactions
+Show:
+date/time
+total amount
+number of items
+Click transaction → view details
+4. Dashboard (Simple Overview)
+Total sales today
+Number of transactions
+Best-selling products
+5. Stock System
+Stock automatically decreases after checkout
+If stock = 0 → disable “add to cart” button
+🎨 UI / UX Requirements
+Clean and minimal design
+POS layout structure:
+
+Left: Product list
+Right: Cart + total
+Bottom: Large checkout button
+
+Must be optimized for fast cashier usage
+Minimal clicks required
+No clutter or unnecessary UI elements
+🧠 Business Logic Rules
+All transactions must be stored in database
+Cart is temporary until checkout
+Stock updates automatically after checkout
+No manual refresh required for data updates
+📁 Pages Structure
+/ → POS System (main page)
+/products → Product management
+/history → Transaction history
+/dashboard → Sales overview
+⚡ Important Constraints
+Do NOT over-engineer the system
+Avoid enterprise-level complexity
+Focus on speed and simplicity
+Everything should be usable in 1–2 clicks max
+🚀 Expected Output
+
+Generate a fully working application including:
+
+Frontend + backend integration
+Functional database
+Clean UI with TailwindCSS
+Working POS flow (add → cart → checkout → save transaction)
+🧩 Optional (Nice to Have)
+Product search in POS
+Keyboard shortcut (Enter = checkout)
+Receipt popup after checkout
