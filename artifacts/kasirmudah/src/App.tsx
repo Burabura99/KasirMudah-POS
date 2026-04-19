@@ -6,7 +6,6 @@ import NotFound from "@/pages/not-found";
 
 import POSPage from "@/pages/pos";
 import ProductsPage from "@/pages/products";
-import HistoryPage from "@/pages/history";
 import DashboardPage from "@/pages/dashboard";
 
 const queryClient = new QueryClient();
@@ -16,8 +15,9 @@ function Router() {
     <Switch>
       <Route path="/" component={POSPage} />
       <Route path="/products" component={ProductsPage} />
-      <Route path="/history" component={HistoryPage} />
       <Route path="/dashboard" component={DashboardPage} />
+      {/* Fallback for analytics nav item in case they type it */}
+      <Route path="/analytics" component={DashboardPage} />
       <Route component={NotFound} />
     </Switch>
   );

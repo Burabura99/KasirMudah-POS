@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "tvvq53GKwkzUhED_G9s7e"
+uri = "file://artifacts/kasirmudah/public/products/nasi_goreng.png"
+type = "image"
+title = "Nasi Goreng product shot"
+
+[[generated]]
+id = "g9EWvf3MMQCePXVEHgGpu"
+uri = "file://artifacts/kasirmudah/public/products/mie_goreng.png"
+type = "image"
+title = "Mie Goreng product shot"
+
+[[generated]]
+id = "ujieEhf_yuLbxHxU58Poh"
+uri = "file://artifacts/kasirmudah/public/products/es_teh_manis.png"
+type = "image"
+title = "Es Teh Manis product shot"
+
+[[generated]]
+id = "2jbIw6qqwQFMCYQhPcbzW"
+uri = "file://artifacts/kasirmudah/public/products/kopi_hitam.png"
+type = "image"
+title = "Kopi Hitam product shot"
+
+[[generated]]
+id = "qX4weJaw4dFEDp6oens0X"
+uri = "file://artifacts/kasirmudah/public/products/tempe_goreng.png"
+type = "image"
+title = "Tempe Goreng product shot"
+
+[[generated]]
+id = "aA5YXf-HanMavR6Cq5g6W"
+uri = "file://artifacts/kasirmudah/public/products/tahu_goreng.png"
+type = "image"
+title = "Tahu Goreng product shot"
+
+[[generated]]
+id = "nqmbdVmd4Sf5y8bv6xRf2"
+uri = "file://artifacts/kasirmudah/public/products/ayam_bakar.png"
+type = "image"
+title = "Ayam Bakar product shot"
+
+[[generated]]
+id = "9f9kkmC7kLfZO4bmPUlZ4"
+uri = "file://artifacts/kasirmudah/public/products/soto_ayam.png"
+type = "image"
+title = "Soto Ayam product shot"
+
+[[generated]]
+id = "T5FpGo23ieUjgKxF11ojg"
+uri = "file://artifacts/kasirmudah/public/products/air_mineral.png"
+type = "image"
+title = "Air Mineral product shot"
+
+[[generated]]
+id = "PHlLShVIHMuRQDWlJGlGJ"
+uri = "file://artifacts/kasirmudah/public/products/jus_jeruk.png"
+type = "image"
+title = "Jus Jeruk product shot"
