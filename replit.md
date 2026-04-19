@@ -27,7 +27,7 @@ KasirMudah is a full-stack Point of Sale (POS) web application for small Indones
 - **POS System** (`/`): Product grid, cart, checkout with payment method selection
 - **Dashboard** (`/dashboard`): Revenue today/week, profit, top products, revenue trend chart, low stock alerts
 - **Products** (`/products`): Add, edit, delete products with name, price, cost, stock
-- **History** (`/history`): Transaction list with detail view
+- **History** (`/history`): Transaction list with detail view, period filter (Today/Week/All Time), search, edit modal with "Edited" badge, notes, and full item quantity editing with stock reconciliation
 
 ## Key Commands
 
@@ -40,7 +40,7 @@ KasirMudah is a full-stack Point of Sale (POS) web application for small Indones
 ## Data Model
 
 - **products** — id, name, price, cost, stock, created_at
-- **transactions** — id, total, profit, payment_method, item_count, created_at
+- **transactions** — id, total, profit, payment_method, item_count, is_edited (0/1), edited_at, note, created_at
 - **transaction_items** — id, transaction_id, product_id, product_name, quantity, price, cost, subtotal, profit
 
 ## Business Logic

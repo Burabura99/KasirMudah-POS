@@ -52,6 +52,9 @@ export interface Transaction {
   profit: number;
   paymentMethod: string;
   itemCount: number;
+  isEdited: boolean;
+  editedAt?: string | null;
+  note?: string | null;
   createdAt: string;
 }
 
@@ -61,8 +64,31 @@ export interface TransactionDetail {
   profit: number;
   paymentMethod: string;
   itemCount: number;
+  isEdited: boolean;
+  editedAt?: string | null;
+  note?: string | null;
   createdAt: string;
   items: TransactionItem[];
+}
+
+export type UpdateTransactionBodyPaymentMethod =
+  (typeof UpdateTransactionBodyPaymentMethod)[keyof typeof UpdateTransactionBodyPaymentMethod];
+
+export const UpdateTransactionBodyPaymentMethod = {
+  cash: "cash",
+  transfer: "transfer",
+  ewallet: "ewallet",
+} as const;
+
+export interface TransactionItemInput {
+  productId: number;
+  quantity: number;
+}
+
+export interface UpdateTransactionBody {
+  paymentMethod?: UpdateTransactionBodyPaymentMethod;
+  note?: string | null;
+  items?: TransactionItemInput[];
 }
 
 export type CreateTransactionBodyPaymentMethod =
@@ -73,11 +99,6 @@ export const CreateTransactionBodyPaymentMethod = {
   transfer: "transfer",
   ewallet: "ewallet",
 } as const;
-
-export interface TransactionItemInput {
-  productId: number;
-  quantity: number;
-}
 
 export interface CreateTransactionBody {
   paymentMethod: CreateTransactionBodyPaymentMethod;

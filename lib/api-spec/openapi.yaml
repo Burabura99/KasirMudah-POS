@@ -198,6 +198,31 @@ paths:
                 $ref: "#/components/schemas/TransactionDetail"
         "404":
           description: Not found
+    put:
+      operationId: updateTransaction
+      tags: [transactions]
+      summary: Edit a transaction (marks it as edited)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTransactionBody"
+      responses:
+        "200":
+          description: Updated transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionDetail"
+        "404":
+          description: Not found
 
   /dashboard/summary:
     get:
@@ -378,6 +403,14 @@ components:
           type: string
         itemCount:
           type: integer
+        isEdited:
+          type: boolean
+        editedAt:
+          type: string
+          nullable: true
+        note:
+          type: string
+          nullable: true
         createdAt:
           type: string
       required:
@@ -386,6 +419,7 @@ components:
         - profit
         - paymentMethod
         - itemCount
+        - isEdited
         - createdAt
 
     TransactionDetail:
@@ -401,6 +435,14 @@ components:
           type: string
         itemCount:
           type: integer
+        isEdited:
+          type: boolean
+        editedAt:
+          type: string
+          nullable: true
+        note:
+          type: string
+          nullable: true
         createdAt:
           type: string
         items:
@@ -413,8 +455,23 @@ components:
         - profit
         - paymentMethod
         - itemCount
+        - isEdited
         - createdAt
         - items
+
+    UpdateTransactionBody:
+      type: object
+      properties:
+        paymentMethod:
+          type: string
+          enum: [cash, transfer, ewallet]
+        note:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionItemInput"
 
     CreateTransactionBody:
       type: object

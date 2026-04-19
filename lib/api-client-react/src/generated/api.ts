@@ -31,6 +31,7 @@ import type {
   Transaction,
   TransactionDetail,
   UpdateProductBody,
+  UpdateTransactionBody,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -824,6 +825,93 @@ export function useGetTransaction<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary Edit a transaction (marks it as edited)
+ */
+export const getUpdateTransactionUrl = (id: number) => {
+  return `/api/transactions/${id}`;
+};
+
+export const updateTransaction = async (
+  id: number,
+  updateTransactionBody: UpdateTransactionBody,
+  options?: RequestInit,
+): Promise<TransactionDetail> => {
+  return customFetch<TransactionDetail>(getUpdateTransactionUrl(id), {
+    ...options,
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updateTransactionBody),
+  });
+};
+
+export const getUpdateTransactionMutationOptions = <
+  TError = ErrorType<void>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateTransaction>>,
+    TError,
+    { id: number; data: BodyType<UpdateTransactionBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateTransaction>>,
+  TError,
+  { id: number; data: BodyType<UpdateTransactionBody> },
+  TContext
+> => {
+  const mutationKey = ["updateTransaction"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateTransaction>>,
+    { id: number; data: BodyType<UpdateTransactionBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateTransaction(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateTransactionMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateTransaction>>
+>;
+export type UpdateTransactionMutationBody = BodyType<UpdateTransactionBody>;
+export type UpdateTransactionMutationError = ErrorType<void>;
+
+/**
+ * @summary Edit a transaction (marks it as edited)
+ */
+export const useUpdateTransaction = <
+  TError = ErrorType<void>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateTransaction>>,
+    TError,
+    { id: number; data: BodyType<UpdateTransactionBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateTransaction>>,
+  TError,
+  { id: number; data: BodyType<UpdateTransactionBody> },
+  TContext
+> => {
+  return useMutation(getUpdateTransactionMutationOptions(options));
+};
 
 /**
  * @summary Get today's dashboard summary

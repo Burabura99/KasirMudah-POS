@@ -9,6 +9,9 @@ export const transactionsTable = pgTable("transactions", {
   profit: numeric("profit", { precision: 12, scale: 2 }).notNull(),
   paymentMethod: text("payment_method").notNull(),
   itemCount: integer("item_count").notNull(),
+  isEdited: integer("is_edited").notNull().default(0),
+  editedAt: timestamp("edited_at"),
+  note: text("note"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

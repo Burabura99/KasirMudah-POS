@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Package, PieChart, Plus } from "lucide-react";
+import { LayoutDashboard, Package, PieChart, Plus, History } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -14,6 +14,7 @@ export function Layout({ children }: LayoutProps) {
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Products', href: '/products', icon: Package },
+    { name: 'History', href: '/history', icon: History },
     { name: 'Analytics', href: '/analytics', icon: PieChart },
   ];
 
@@ -27,12 +28,11 @@ export function Layout({ children }: LayoutProps) {
 
         <nav className="flex-1 flex flex-col gap-2 p-4 overflow-y-auto">
           {navigation.map((item) => {
-            // Treat /dashboard as active if it's analytics
-            const isActive = location === item.href || (item.name === 'Analytics' && location === '/dashboard') || (item.name === 'Dashboard' && location === '/dashboard-alt');
+            const isActive = location === item.href || (item.name === 'Analytics' && location === '/analytics');
             return (
               <Link
                 key={item.name}
-                href={item.name === 'Analytics' ? '/dashboard' : item.href}
+                href={item.href}
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-all duration-200 text-sm",
                   isActive

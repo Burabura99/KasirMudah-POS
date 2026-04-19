@@ -106,6 +106,9 @@ export const ListTransactionsResponseItem = zod.object({
   profit: zod.number(),
   paymentMethod: zod.string(),
   itemCount: zod.number(),
+  isEdited: zod.boolean(),
+  editedAt: zod.string().nullish(),
+  note: zod.string().nullish(),
   createdAt: zod.string(),
 });
 export const ListTransactionsResponse = zod.array(ListTransactionsResponseItem);
@@ -136,6 +139,52 @@ export const GetTransactionResponse = zod.object({
   profit: zod.number(),
   paymentMethod: zod.string(),
   itemCount: zod.number(),
+  isEdited: zod.boolean(),
+  editedAt: zod.string().nullish(),
+  note: zod.string().nullish(),
+  createdAt: zod.string(),
+  items: zod.array(
+    zod.object({
+      productId: zod.number(),
+      productName: zod.string(),
+      quantity: zod.number(),
+      price: zod.number(),
+      cost: zod.number(),
+      subtotal: zod.number(),
+      profit: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary Edit a transaction (marks it as edited)
+ */
+export const UpdateTransactionParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateTransactionBody = zod.object({
+  paymentMethod: zod.enum(["cash", "transfer", "ewallet"]).optional(),
+  note: zod.string().nullish(),
+  items: zod
+    .array(
+      zod.object({
+        productId: zod.number(),
+        quantity: zod.number(),
+      }),
+    )
+    .optional(),
+});
+
+export const UpdateTransactionResponse = zod.object({
+  id: zod.number(),
+  total: zod.number(),
+  profit: zod.number(),
+  paymentMethod: zod.string(),
+  itemCount: zod.number(),
+  isEdited: zod.boolean(),
+  editedAt: zod.string().nullish(),
+  note: zod.string().nullish(),
   createdAt: zod.string(),
   items: zod.array(
     zod.object({
